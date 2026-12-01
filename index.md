@@ -10,6 +10,8 @@ hero:
   image:
     src: /wickra-mark.svg
     alt: "Wickra Playground"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: Open the playground
