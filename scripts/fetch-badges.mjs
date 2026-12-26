@@ -11,9 +11,8 @@
  * break a deploy — the last committed snapshot is always used.
  *
  * Repo-status badges are sourced from the pre-rendered SVGs committed in the
- * wickra-lib/.github profile (always 200); the version badges come from
- * shields.io and are best-effort (wickra-playground is not published yet, so they
- * resolve once the first release lands). Fault-tolerant: a badge that can't be
+ * wickra-lib/.github profile (always 200). There are no version badges: the
+ * playground is a deployed site, not a package. Fault-tolerant: a badge that can't be
  * fetched keeps its previous committed snapshot rather than dropping out.
  */
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
@@ -30,14 +29,6 @@ const badges = [
   { alt: 'CI', slug: 'ci', src: `${PROFILE}/ci.svg`, href: 'https://github.com/wickra-lib/wickra-playground/actions/workflows/ci.yml' },
   { alt: 'CodeQL', slug: 'codeql', src: `${PROFILE}/codeql.svg`, href: 'https://github.com/wickra-lib/wickra-playground/actions/workflows/codeql.yml' },
   { alt: 'codecov', slug: 'codecov', src: `${PROFILE}/codecov.svg`, href: 'https://codecov.io/gh/wickra-lib/wickra-playground' },
-  { alt: 'GitHub release', slug: 'release', src: 'https://img.shields.io/github/v/release/wickra-lib/wickra-playground?logo=github&color=green', href: 'https://github.com/wickra-lib/wickra-playground/releases/latest' },
-  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-playground.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-playground' },
-  { alt: 'PyPI', slug: 'pypi', src: 'https://img.shields.io/pypi/v/wickra-playground.svg?logo=pypi&color=blue', href: 'https://pypi.org/project/wickra-playground/' },
-  { alt: 'npm', slug: 'npm', src: 'https://img.shields.io/npm/v/wickra-playground.svg?logo=npm&color=red', href: 'https://www.npmjs.com/package/wickra-playground' },
-  { alt: 'NuGet', slug: 'nuget', src: 'https://img.shields.io/nuget/v/Wickra.Playground.svg?logo=nuget&color=blue', href: 'https://www.nuget.org/packages/Wickra.Playground' },
-  { alt: 'Maven Central', slug: 'maven', src: 'https://img.shields.io/maven-central/v/org.wickra/wickra-playground.svg?logo=apachemaven&color=blue', href: 'https://central.sonatype.com/artifact/org.wickra/wickra-playground' },
-  { alt: 'Go module', slug: 'go', src: 'https://img.shields.io/github/v/tag/wickra-lib/wickra-playground-go.svg?logo=go&logoColor=white&color=00ADD8&label=go', href: 'https://pkg.go.dev/github.com/wickra-lib/wickra-playground-go' },
-  { alt: 'r-universe', slug: 'r-universe', src: 'https://wickra-lib.r-universe.dev/badges/wickra-playground', href: 'https://wickra-lib.r-universe.dev' },
   { alt: 'License: MIT OR Apache-2.0', slug: 'license', src: `${PROFILE}/license.svg`, href: 'https://github.com/wickra-lib/wickra-playground#license' },
   { alt: 'OpenSSF Scorecard', slug: 'scorecard', src: `${PROFILE}/scorecard.svg`, href: 'https://scorecard.dev/viewer/?uri=github.com/wickra-lib/wickra-playground' },
   { alt: 'OpenSSF Best Practices', slug: 'best-practices', src: `${PROFILE}/best-practices.svg`, href: 'https://www.bestpractices.dev/' },
