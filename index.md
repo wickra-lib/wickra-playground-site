@@ -1,15 +1,17 @@
 ---
 layout: home
-title: "Wickra Playground — A polyglot strategy playground: one StrategySpec run live and side by side in Rust, JS, Go and Python, entirely in the browser over WebAssembly"
+title: "Wickra Playground — one strategy in Rust, JS, Go and Python"
 titleTemplate: false
 
 hero:
-  name: "Wickra Playground"
+  name: "Wickra Playground "
   text: "Four languages. One answer."
   tagline: "Run one StrategySpec live, side by side, byte-identical in Rust, JS, Go and Python — entirely in your browser, with no backend."
   image:
     src: /wickra-mark.svg
     alt: "Wickra Playground"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: Open the playground

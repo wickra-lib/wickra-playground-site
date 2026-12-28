@@ -1,4 +1,6 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 import wasm from 'vite-plugin-wasm'
 import topLevelAwait from 'vite-plugin-top-level-await'
 
@@ -36,6 +38,10 @@ const structuredData = {
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://playground.wickra.org', 'Wickra Playground')
+
 export default defineConfig({
   title: 'Wickra Playground',
   description:
@@ -46,7 +52,7 @@ export default defineConfig({
   // Served at the domain root (playground.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://playground.wickra.org' },
+  sitemap: { hostname: 'https://playground.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -60,34 +66,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Wickra Playground — one strategy spec, four languages, live in the browser' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          'Run one StrategySpec live, side by side, byte-identical in Rust, JS, Go and Python — entirely in your browser, with no backend.',
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://playground.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://playground.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Playground — Four languages. One answer.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://playground.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://playground.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Playground — Four languages. One answer.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://playground.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'Wickra Playground',
-    logo: { src: '/wickra-mark.svg', alt: 'Wickra Playground' },
+    logo: { src: '/wickra-mark.svg', alt: 'Wickra Playground', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -167,11 +163,23 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
 
   vite: {
+    resolve: {
+      // The home page's root as a <main> landmark (theme/HomeMain.vue).
+      alias: [
+        {
+          find: /^.*\/VPHome\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/HomeMain.vue', import.meta.url)),
+        },
+      ],
+    },
     // wickra-wasm is a wasm-pack `--target bundler` build: its JS glue does
     // `import * as wasm from './wickra_wasm_bg.wasm'` and expects the bundler
     // to instantiate the module and expose its exports. vite-plugin-wasm does

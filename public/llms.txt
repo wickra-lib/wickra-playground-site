@@ -10,3 +10,11 @@ Wickra Playground runs one StrategySpec four times over the same candles — com
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the ecosystem is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [About](https://playground.wickra.org/about): what it is, who it is for, how it is built.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.

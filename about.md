@@ -18,11 +18,12 @@ browser tab you open it in.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved and
-free for any use, including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-playground).
+The app is a TypeScript front-end you can build and host yourself, from
+[wickra-lib/wickra-playground](https://github.com/wickra-lib/wickra-playground). License:
+[MIT](https://github.com/wickra-lib/wickra-playground/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-playground/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Playground is software, **not** a trading system, and is provided **as-is with no
-warranty**. It does not give financial advice. Use it at your own risk.
+Four matching reports show that the languages agree, not that the strategy is worth running.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
